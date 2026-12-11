@@ -1,7 +1,7 @@
 \appendixsection{Coverage and Per-Language Results}
 \label{app:ledger}
 
-Table~\ref{tab:coverage} shows which checkpoint, language and preset combinations were completed for all 100 items and therefore enter the analysis. Table~\ref{tab:ledger} gives the numerator and denominator of every cost cell for the two checkpoints in the primary comparison. The ledger to be released contains the same cells for every checkpoint and condition, with mean prompt and output tokens, correct answers under both scorers, and the number of responses that reached the output limit.
+Table~\ref{tab:coverage} shows which checkpoint, language and preset combinations were completed for all 100 items and therefore enter the analysis. Table~\ref{tab:ledger} gives the numerator and denominator of every cost cell for the two checkpoints in the primary comparison. The released ledger contains the same cells for every checkpoint and condition, with mean prompt and output tokens, correct answers under both scorers, and the number of responses that reached the output limit.
 
 \begin{table}[!htb]
 \centering
@@ -54,7 +54,7 @@ Among the incorrect responses in the nine African languages, the share that ends
 For the main cost and accuracy comparisons, percentile intervals use 10,000 bootstrap draws of the 100 shared item identifiers with replacement (seed 20261211), applied jointly to every language and preset so that paired quantities keep their dependence. Every draw contained at least one correct answer in each cell for which we report a cost interval. Individual languages with very few correct answers can have draws with none, as Igbo does for Qwen3-14B with thinking on (4 of 100 correct), and we give their costs as point estimates only. The accuracy bins in Figure~\ref{fig:traces}b use 2,000 draws of the same identifiers, and the trace regressions use standard errors clustered by item.
 
 \paragraph{Accounting decomposition}
-For the pooled comparison, $\log S$ equals the log ratio of tokens per attempt plus the log ratio of English to group accuracy (Eq.~\ref{eq:decomp}). We split the token term into prompt and output parts in proportion to their shares of the extra tokens per attempt. With thinking off, the prompt, output and accuracy shares are \DecFourteenOffIn\%, \DecFourteenOffOut\% and \DecFourteenOffAcc\% for Qwen3-14B and \DecEightOffIn\%, \DecEightOffOut\% and \DecEightOffAcc\% for Qwen3-8B. The shares are an accounting of observed quantities, not the effect of changing any one of them. Per-language shares are in the files to be released.
+For the pooled comparison, $\log S$ equals the log ratio of tokens per attempt plus the log ratio of English to group accuracy (Eq.~\ref{eq:decomp}). We split the token term into prompt and output parts in proportion to their shares of the extra tokens per attempt. With thinking off, the prompt, output and accuracy shares are \DecFourteenOffIn\%, \DecFourteenOffOut\% and \DecFourteenOffAcc\% for Qwen3-14B and \DecEightOffIn\%, \DecEightOffOut\% and \DecEightOffAcc\% for Qwen3-8B. The shares are an accounting of observed quantities, not the effect of changing any one of them. Per-language shares are in the released files.
 
 \FloatBarrier
 \appendixsection{Trace Language and Lexical Recall}
