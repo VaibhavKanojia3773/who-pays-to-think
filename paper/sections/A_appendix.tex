@@ -16,7 +16,8 @@ Table~\ref{tab:coverage} shows which checkpoint, language and preset combination
 \small
 \caption{Correct answers out of 100 and tokens per correct answer (prompt plus output), strict scoring, for every language completed in both presets by Qwen3-8B and Qwen3-14B-AWQ.}
 \label{tab:ledger}
-\resizebox{\linewidth}{!}{\input{tables/tab_ledger}}
+{\renewcommand{\arraystretch}{0.88}%
+\resizebox{0.90\linewidth}{!}{\input{tables/tab_ledger}}}
 \end{table}
 
 \FloatBarrier
@@ -74,9 +75,11 @@ For each checkpoint we fit a linear probability model of strict correctness on r
 
 Questions were translated into English with \texttt{facebook/nllb-200-distilled-1.3B} in half precision, the whole question at once, with beam search (two beams), at most 400 new tokens and batches of 16, using the NLLB source-language code for each language. The English questions were translated as well, from English into English. The solver then received the translation with the same instruction and the thinking preset of Section~\ref{sec:setup}. Translation energy was metered per language in the same way as the solver's. Solver tokens are reported in the solver's tokenizer; translation tokens are not added to them, because the two models use different tokenizers. The pilot's direct arm is the ordinary thinking-on run of the same checkpoint on the same items; the two arms ran in different batches.
 
-\FloatBarrier
+\clearpage % keeps the heading with its figure
 \appendixsection{Held-Out Check on Returns}
 \label{app:roi}
+
+Figure~\ref{fig:roi} shows the split-sample check described in Section~\ref{sec:res-returns}.
 
 \begin{figure}[!htb]
 \centering
