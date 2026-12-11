@@ -17,7 +17,7 @@ Languages enter a comparison only if all 100 items were completed. Completion de
 Lexical recall applies only to traces our heuristic classifies as English, and it measures what a trace repeats, not what the model understood. The association between recall and correctness is observational; traces need not reflect the computation that produced the answer.
 
 \paragraph{Translation pilot}
-The pilot covers two small checkpoints, four African languages and one translation model, NLLB-200-distilled-1.3B, whose licence restricts it to non-commercial research use. It shows the size of an available gain under research conditions, not the performance of a deployable system. A deployment would need a translator licensed for that use and a routing rule validated on held-out data.
+The pilot covers two small checkpoints, four African languages and one translation model, NLLB-200-distilled-1.3B, whose licence restricts it to non-commercial research use. A deployment would need a translator licensed for that use and a routing rule validated on held-out data.
 
 \paragraph{Energy and prices}
 Energy was measured on T4 GPUs, which lack the fast attention kernels of newer hardware, over batches that differ in composition; we do not convert it to emissions. Dollar figures apply one illustrative tariff to local runs. Token counts are the portable measure, and our conclusions rest on them.

@@ -30,7 +30,7 @@
 
 ### 1 · The ratio and the gap disagree
 
-For Swahili, thinking halves the ratio to English and *doubles* the gap. For Hausa, the ratio looks untouched while the gap grows
+For Swahili, thinking nearly halves the ratio to English and *nearly doubles* the gap. For Hausa, the ratio looks untouched while the gap grows
 fivefold. Both numbers are correct; they answer different questions.
 
 <picture>

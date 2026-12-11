@@ -128,7 +128,7 @@ def lenses(mode):
     s = Svg(1200, 430, t, "The ratio and the gap give different verdicts on the same change")
     s.text(40, 48, "Same switch, two verdicts", 24, weight=700)
     s.text(40, 76, "What turning thinking on does to each language's cost per correct answer, relative to English", 15, t["ink2"])
-    P = [("Swahili", rows["mgsm_sw|nothink"], rows["mgsm_sw|think"], "The ratio says it helped. The gap doubled."),
+    P = [("Swahili", rows["mgsm_sw|nothink"], rows["mgsm_sw|think"], "The ratio says it helped. The gap nearly doubled."),
          ("Hausa", rows["afri_hau|nothink"], rows["afri_hau|think"], "The ratio saw nothing. The gap grew fivefold."),
          ("Nine languages pooled", G["nothink"], G["think"], "Pooled, the ratio hides a 4.8-fold gap.")]
     assert abs(G["widening"]["mult"] - 4.8) < .05
