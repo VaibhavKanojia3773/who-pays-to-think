@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img"><title>The ratio and the gap give different verdicts on the same change</title><style>
+@keyframes grow{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+.g{stroke-dasharray:var(--len);animation:grow 1.4s cubic-bezier(.3,.7,.2,1) both}
+.s{animation:show .6s ease both}
+@media (prefers-reduced-motion:reduce){.g,.s{animation:none}}
+</style>
+<rect x=".5" y=".5" width="1199" height="429" rx="16" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="40.0" y="48.0" font-size="24" font-weight="700" text-anchor="start" fill="#191919" >Same switch, two verdicts</text>
+<text x="40.0" y="76.0" font-size="15" font-weight="400" text-anchor="start" fill="#666666" >What turning thinking on does to each language's cost per correct answer, relative to English</text>
+<rect x="40.0" y="100.0" width="360.0" height="300.0" rx="12" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="62.0" y="134.0" font-size="19" font-weight="700" text-anchor="start" fill="#191919" >Swahili</text>
+<text x="128.0" y="166.0" font-size="14" font-weight="600" text-anchor="middle" fill="#666666" >ratio to English</text>
+<line x1="74.0" y1="324.0" x2="182.0" y2="324.0" stroke="#c2c2c2" stroke-width="1" />
+<line x1="88.0" y1="214.0" x2="88.0" y2="324.0" stroke="#e7e7e7" stroke-width="1" />
+<line x1="168.0" y1="214.0" x2="168.0" y2="324.0" stroke="#e7e7e7" stroke-width="1" />
+<line x1="88.0" y1="214.0" x2="168.0" y2="261.0" stroke="#257de0" stroke-width="4" class="g" style="--len:93;animation-delay:0.0s"/>
+<circle cx="88.0" cy="214.0" r="7" fill="#ffffff" stroke="#257de0" stroke-width="3" />
+<circle cx="168.0" cy="261.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2" />
+<text x="88.0" y="199.0" font-size="15" font-weight="600" text-anchor="middle" fill="#191919" >3.4×</text>
+<text x="168.0" y="246.0" font-size="15" font-weight="700" text-anchor="middle" fill="#191919" >1.9×</text>
+<text x="88.0" y="343.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >off</text>
+<text x="168.0" y="343.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >on</text>
+<text x="311.0" y="166.0" font-size="14" font-weight="600" text-anchor="middle" fill="#666666" >gap in tokens</text>
+<line x1="252.0" y1="324.0" x2="370.0" y2="324.0" stroke="#c2c2c2" stroke-width="1" />
+<line x1="266.0" y1="214.0" x2="266.0" y2="324.0" stroke="#e7e7e7" stroke-width="1" />
+<line x1="356.0" y1="214.0" x2="356.0" y2="324.0" stroke="#e7e7e7" stroke-width="1" />
+<line x1="266.0" y1="268.4" x2="356.0" y2="214.0" stroke="#f47230" stroke-width="4" class="g" style="--len:105;animation-delay:0.0s"/>
+<circle cx="266.0" cy="268.4" r="7" fill="#ffffff" stroke="#f47230" stroke-width="3" />
+<circle cx="356.0" cy="214.0" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2" />
+<text x="253.0" y="273.4" font-size="15" font-weight="600" text-anchor="end" fill="#191919" >+807</text>
+<text x="356.0" y="199.0" font-size="15" font-weight="700" text-anchor="middle" fill="#191919" >+1,596</text>
+<text x="266.0" y="343.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >off</text>
+<text x="356.0" y="343.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >on</text>
+<text x="62.0" y="380.0" font-size="14.5" font-weight="400" text-anchor="start" fill="#191919" >The ratio says it helped. The gap doubled.</text>
+<rect x="420.0" y="100.0" width="360.0" height="300.0" rx="12" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="442.0" y="134.0" font-size="19" font-weight="700" text-anchor="start" fill="#191919" >Hausa</text>
+<text x="508.0" y="166.0" font-size="14" font-weight="600" text-anchor="middle" fill="#666666" >ratio to English</text>
+<line x1="454.0" y1="324.0" x2="562.0" y2="324.0" stroke="#c2c2c2" stroke-width="1" />
+<line x1="468.0" y1="214.0" x2="468.0" y2="324.0" stroke="#e7e7e7" stroke-width="1" />
+<line x1="548.0" y1="214.0" x2="548.0" y2="324.0" stroke="#e7e7e7" stroke-width="1" />
+<line x1="468.0" y1="214.0" x2="548.0" y2="215.7" stroke="#257de0" stroke-width="4" class="g" style="--len:80;animation-delay:0.2s"/>
+<circle cx="468.0" cy="214.0" r="7" fill="#ffffff" stroke="#257de0" stroke-width="3" />
+<circle cx="548.0" cy="215.7" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2" />
+<text x="468.0" y="199.0" font-size="15" font-weight="600" text-anchor="middle" fill="#191919" >14.1×</text>
+<text x="548.0" y="200.7" font-size="15" font-weight="700" text-anchor="middle" fill="#191919" >13.9×</text>
+<text x="468.0" y="343.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >off</text>
+<text x="548.0" y="343.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >on</text>
+<text x="691.0" y="166.0" font-size="14" font-weight="600" text-anchor="middle" fill="#666666" >gap in tokens</text>
+<line x1="632.0" y1="324.0" x2="750.0" y2="324.0" stroke="#c2c2c2" stroke-width="1" />
+<line x1="646.0" y1="214.0" x2="646.0" y2="324.0" stroke="#e7e7e7" stroke-width="1" />
+<line x1="736.0" y1="214.0" x2="736.0" y2="324.0" stroke="#e7e7e7" stroke-width="1" />
+<line x1="646.0" y1="301.9" x2="736.0" y2="214.0" stroke="#f47230" stroke-width="4" class="g" style="--len:126;animation-delay:0.2s"/>
+<circle cx="646.0" cy="301.9" r="7" fill="#ffffff" stroke="#f47230" stroke-width="3" />
+<circle cx="736.0" cy="214.0" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2" />
+<text x="633.0" y="306.9" font-size="15" font-weight="600" text-anchor="end" fill="#191919" >+4,492</text>
+<text x="736.0" y="199.0" font-size="15" font-weight="700" text-anchor="middle" fill="#191919" >+22,309</text>
+<text x="646.0" y="343.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >off</text>
+<text x="736.0" y="343.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >on</text>
+<text x="442.0" y="380.0" font-size="14.5" font-weight="400" text-anchor="start" fill="#191919" >The ratio saw nothing. The gap grew fivefold.</text>
+<rect x="800.0" y="100.0" width="360.0" height="300.0" rx="12" fill="#f9f9f9" stroke="#e7e7e7"/>
+<text x="822.0" y="134.0" font-size="19" font-weight="700" text-anchor="start" fill="#191919" >Nine languages pooled</text>
+<text x="888.0" y="166.0" font-size="14" font-weight="600" text-anchor="middle" fill="#666666" >ratio to English</text>
+<line x1="834.0" y1="324.0" x2="942.0" y2="324.0" stroke="#c2c2c2" stroke-width="1" />
+<line x1="848.0" y1="214.0" x2="848.0" y2="324.0" stroke="#e7e7e7" stroke-width="1" />
+<line x1="928.0" y1="214.0" x2="928.0" y2="324.0" stroke="#e7e7e7" stroke-width="1" />
+<line x1="848.0" y1="214.0" x2="928.0" y2="218.6" stroke="#257de0" stroke-width="4" class="g" style="--len:80;animation-delay:0.4s"/>
+<circle cx="848.0" cy="214.0" r="7" fill="#ffffff" stroke="#257de0" stroke-width="3" />
+<circle cx="928.0" cy="218.6" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2" />
+<text x="848.0" y="199.0" font-size="15" font-weight="600" text-anchor="middle" fill="#191919" >8.7×</text>
+<text x="928.0" y="203.6" font-size="15" font-weight="700" text-anchor="middle" fill="#191919" >8.4×</text>
+<text x="848.0" y="343.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >off</text>
+<text x="928.0" y="343.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >on</text>
+<text x="1071.0" y="166.0" font-size="14" font-weight="600" text-anchor="middle" fill="#666666" >gap in tokens</text>
+<line x1="1012.0" y1="324.0" x2="1130.0" y2="324.0" stroke="#c2c2c2" stroke-width="1" />
+<line x1="1026.0" y1="214.0" x2="1026.0" y2="324.0" stroke="#e7e7e7" stroke-width="1" />
+<line x1="1116.0" y1="214.0" x2="1116.0" y2="324.0" stroke="#e7e7e7" stroke-width="1" />
+<line x1="1026.0" y1="301.1" x2="1116.0" y2="214.0" stroke="#f47230" stroke-width="4" class="g" style="--len:125;animation-delay:0.4s"/>
+<circle cx="1026.0" cy="301.1" r="7" fill="#ffffff" stroke="#f47230" stroke-width="3" />
+<circle cx="1116.0" cy="214.0" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2" />
+<text x="1013.0" y="306.1" font-size="15" font-weight="600" text-anchor="end" fill="#191919" >+2,655</text>
+<text x="1116.0" y="199.0" font-size="15" font-weight="700" text-anchor="middle" fill="#191919" >+12,775</text>
+<text x="1026.0" y="343.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >off</text>
+<text x="1116.0" y="343.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >on</text>
+<text x="822.0" y="380.0" font-size="14.5" font-weight="400" text-anchor="start" fill="#191919" >Pooled, the ratio hides a 4.8-fold gap.</text>
+</svg>

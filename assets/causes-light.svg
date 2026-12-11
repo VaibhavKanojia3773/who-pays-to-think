@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img"><title>What the disparity consists of, and what translating first does</title><style>
+@keyframes grow{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+.g{stroke-dasharray:var(--len);animation:grow 1.4s cubic-bezier(.3,.7,.2,1) both}
+.s{animation:show .6s ease both}
+@media (prefers-reduced-motion:reduce){.g,.s{animation:none}}
+</style>
+<rect x=".5" y=".5" width="1199" height="329" rx="16" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="40.0" y="48.0" font-size="22" font-weight="700" text-anchor="start" fill="#191919" >Mostly wrong answers, not long prompts</text>
+<text x="40.0" y="74.0" font-size="15" font-weight="400" text-anchor="start" fill="#666666" >Share of the 8.4× disparity (Qwen3-14B, thinking on)</text>
+<rect x="40.0" y="110.0" width="4.2" height="70.0" rx="3" fill="#191919" />
+<line x1="42.0" y1="184.0" x2="42.0" y2="206.0" stroke="#666666" stroke-width="1" />
+<text x="40.0" y="224.0" font-size="14" font-weight="400" text-anchor="start" fill="#666666" >prompt length: 1%</text>
+<rect x="46.2" y="110.0" width="161.5" height="70.0" rx="3" fill="#b9b9b9" />
+<text x="128.0" y="141.0" font-size="22" font-weight="700" text-anchor="middle" fill="#191919" >31%</text>
+<text x="128.0" y="163.0" font-size="14" font-weight="400" text-anchor="middle" fill="#191919" >output length</text>
+<rect x="209.7" y="110.0" width="348.3" height="70.0" rx="3" fill="#f47230" />
+<text x="384.9" y="141.0" font-size="22" font-weight="700" text-anchor="middle" fill="#ffffff" >67%</text>
+<text x="384.9" y="163.0" font-size="14" font-weight="400" text-anchor="middle" fill="#ffffff" >accuracy</text>
+<text x="40.0" y="270.0" font-size="14.5" font-weight="400" text-anchor="start" fill="#191919" >Telugu questions take 6.3× the tokens of English ones, but a correct answer</text>
+<text x="40.0" y="292.0" font-size="14.5" font-weight="400" text-anchor="start" fill="#191919" >costs 1.8×. Hausa questions take 1.7×, and a correct answer costs 14×.</text>
+<line x1="600.0" y1="40.0" x2="600.0" y2="296.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="640.0" y="48.0" font-size="22" font-weight="700" text-anchor="start" fill="#191919" >Translating first helps some and harms others</text>
+<text x="640.0" y="74.0" font-size="15" font-weight="400" text-anchor="start" fill="#666666" >Qwen3-1.7B accuracy: original question (hollow), machine-translated (filled)</text>
+<line x1="800.0" y1="104.0" x2="800.0" y2="262.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="800.0" y="284.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >0%</text>
+<line x1="875.0" y1="104.0" x2="875.0" y2="262.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="875.0" y="284.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >25%</text>
+<line x1="950.0" y1="104.0" x2="950.0" y2="262.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="950.0" y="284.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >50%</text>
+<line x1="1025.0" y1="104.0" x2="1025.0" y2="262.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="1025.0" y="284.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >75%</text>
+<line x1="1100.0" y1="104.0" x2="1100.0" y2="262.0" stroke="#e7e7e7" stroke-width="1" />
+<text x="1100.0" y="284.0" font-size="13" font-weight="400" text-anchor="middle" fill="#666666" >100%</text>
+<text x="780.0" y="133.0" font-size="15" font-weight="600" text-anchor="end" fill="#191919" >4 African</text>
+<line x1="820.2" y1="128.0" x2="931.2" y2="128.0" stroke="#f47230" stroke-width="4" class="g" style="--len:111;animation-delay:0.0s"/>
+<circle cx="820.2" cy="128.0" r="7" fill="#ffffff" stroke="#f47230" stroke-width="3" />
+<circle cx="931.2" cy="128.0" r="8" fill="#f47230" stroke="#ffffff" stroke-width="2" />
+<text x="1120.0" y="133.0" font-size="17" font-weight="700" text-anchor="start" fill="#191919" >+37</text>
+<text x="780.0" y="187.0" font-size="15" font-weight="600" text-anchor="end" fill="#191919" >6 high-resource</text>
+<line x1="1039.5" y1="182.0" x2="1001.0" y2="182.0" stroke="#257de0" stroke-width="4" class="g" style="--len:38;animation-delay:0.2s"/>
+<circle cx="1039.5" cy="182.0" r="7" fill="#ffffff" stroke="#257de0" stroke-width="3" />
+<circle cx="1001.0" cy="182.0" r="8" fill="#257de0" stroke="#ffffff" stroke-width="2" />
+<text x="1120.0" y="187.0" font-size="17" font-weight="700" text-anchor="start" fill="#191919" >−13</text>
+<text x="780.0" y="241.0" font-size="15" font-weight="600" text-anchor="end" fill="#191919" >English</text>
+<line x1="1073.0" y1="236.0" x2="1049.0" y2="236.0" stroke="#191919" stroke-width="4" class="g" style="--len:24;animation-delay:0.4s"/>
+<circle cx="1073.0" cy="236.0" r="7" fill="#ffffff" stroke="#191919" stroke-width="3" />
+<circle cx="1049.0" cy="236.0" r="8" fill="#191919" stroke="#ffffff" stroke-width="2" />
+<text x="1120.0" y="241.0" font-size="17" font-weight="700" text-anchor="start" fill="#191919" >−8</text>
+<text x="1120.0" y="102.0" font-size="13" font-weight="400" text-anchor="start" fill="#666666" >points</text>
+</svg>
