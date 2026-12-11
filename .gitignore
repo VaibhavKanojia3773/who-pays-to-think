@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+paper/build/
+paper/scripts/bib_cache.json
+paper/scripts/bib_ledger.csv
+.venv/
+.DS_Store
+results/core_run.log

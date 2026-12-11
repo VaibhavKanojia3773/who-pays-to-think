@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Who Pays to Think? The Cost of Correct Answers in Multilingual Reasoning"
+type: software
+authors:
+  - family-names: Kanojia
+    given-names: Vaibhav
+    affiliation: Delhi Technological University
+license: MIT
+date-released: 2026-12-11

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.parquet binary
+paper/*.cls linguist-vendored
+paper/*.bst linguist-vendored
+paper/** linguist-documentation
