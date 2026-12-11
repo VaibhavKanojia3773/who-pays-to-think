@@ -1,0 +1,29 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\paragraph{Domain and translated items}
+We study one task, grade-school mathematics, where correctness is well defined and a single number can be scored. Tasks with open-ended answers may show different disparities, and their cost per correct answer is harder to define. Every item is a human translation of an English original, so we measure how well a model solves an English-authored problem posed in another language, not problems written in each language. Translation quality and naturalness vary across languages and are not measured here. Our gold-answer check (Section~\ref{sec:setup}) detects misaligned rows, not translation errors, so an unclear translation would lower a language's accuracy and raise its cost.
+
+\paragraph{Prompt and scorer}
+The instruction is in English in every condition, so no condition is entirely in the target language, and a native-language instruction might change both accuracy and output length. The scorer reads the delivered answer only and counts a response that hits the output limit as wrong. A different limit would change some outcomes, although few responses reach it (Section~\ref{sec:res-returns}).
+
+\paragraph{Checkpoints and presets}
+We study seven open-weight checkpoints that fit on two T4 GPUs, the largest a 4-bit 14B model. Sampling settings and output limits change together with the thinking switch, so the comparison does not isolate the effect of reasoning, and our output limit with thinking on is lower than the one the Qwen3 developers suggest. Larger and proprietary models may show smaller disparities, as the trend across Qwen3 sizes suggests, but they cannot be switched and metered in the same controlled way. The checkpoints were released in 2025; newer ones may behave differently.
+
+\paragraph{Coverage and sample size}
+Languages enter a comparison only if all 100 items were completed. Completion depended on cloud quota and session time limits, and because long outputs take longer to generate, cells with long outputs may have been more likely to be cut short. The matched set is therefore not a random sample of languages, and we cannot tell in which direction this selection moves the pooled estimates. The matched sets also differ across checkpoints, so we compare presets within a checkpoint and treat comparisons across checkpoints as indicative. Each language has 100 items and one sample per item, with one seed. Costs for languages with few correct answers, such as Igbo, are imprecise, which is why we pool languages and report intervals that resample items.
+
+\paragraph{Traces}
+Lexical recall applies only to traces our heuristic classifies as English, and it measures what a trace repeats, not what the model understood. The association between recall and correctness is observational; traces need not reflect the computation that produced the answer.
+
+\paragraph{Translation pilot}
+The pilot covers two small checkpoints, four African languages and one translation model, NLLB-200-distilled-1.3B, whose licence restricts it to non-commercial research use. It shows the size of an available gain under research conditions, not the performance of a deployable system. A deployment would need a translator licensed for that use and a routing rule validated on held-out data.
+
+\paragraph{Energy and prices}
+Energy was measured on T4 GPUs, which lack the fast attention kernels of newer hardware, over batches that differ in composition; we do not convert it to emissions. Dollar figures apply one illustrative tariff to local runs. Token counts are the portable measure, and our conclusions rest on them.
+
+\paragraph{Contamination}
+MGSM and AfriMGSM are public, and their English source items come from GSM8K, which may appear in the training data of the checkpoints. We have no evidence on which items or languages are affected, so we cannot rule contamination out or say in which direction it would move the disparity.
+
+\paragraph{Our own footprint}
+The metered GPU batches behind this study, including outputs later discarded, recorded about \FootKwh\,kWh of GPU board energy over \FootHours{} batch-hours in \FootBatches{} batches; this excludes model loading, host machines and unmetered preliminary work. We will release the model outputs so that the analysis can be extended without repeating the runs.

@@ -1,0 +1,83 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Thinking Widens the Absolute Cost Gap}
+\label{sec:res-gap}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Cost per correct answer for the African languages each checkpoint completed in both presets ($n$), pooled, relative to English. \emph{Ratio}: $S$; \emph{Gap}: $D$, extra tokens per correct answer; \emph{Accuracy}: pooled African accuracy (\%); \emph{Gap widening}: $D_{\text{on}}/D_{\text{off}}$ with a 95\% item-bootstrap interval. Rows differ in their language sets, so compare presets within a row, not values across rows.}
+\label{tab:gap}
+\resizebox{\linewidth}{!}{\input{tables/tab_gap}}
+\end{table}
+
+Table~\ref{tab:gap} gives the main result. For Qwen3-14B-AWQ, a correct answer costs \CFourteenEnOff{} tokens in English and \CFourteenAfrOff{} in the nine African languages with thinking off, and \CFourteenEnOn{} and \CFourteenAfrOn{} with thinking on (Figure~\ref{fig:gap}). The ratio to English is large in both presets: \SAfrFourteenOff{} (95\% interval \SAfrFourteenOffLo--\SAfrFourteenOffHi) with thinking off and \SAfrFourteenOn{} (\SAfrFourteenOnLo--\SAfrFourteenOnHi) with thinking on. The ratio of the two is \SRatioFourteen{} (\SRatioFourteenLo--\SRatioFourteenHi), so the data cannot tell a small fall in the relative disparity from a small rise; they do rule out a change in the ratio comparable to the change in the gap. The gap grows from \DFourteenOff{} (\DFourteenOffLo--\DFourteenOffHi) to \DFourteenOn{} (\DFourteenOnLo--\DFourteenOnHi) tokens per correct answer, an increase of \WDiffFourteen{} tokens (\WDiffFourteenLo--\WDiffFourteenHi) and a widening by a factor of \WFourteen{} (\WFourteenLo--\WFourteenHi). Qwen3-8B, on the same nine languages, replicates the pattern: the ratio moves from \SAfrEightOff{} to \SAfrEightOn{} while the gap widens \WEight-fold (\WEightLo--\WEightHi). The arithmetic behind this is simple: thinking multiplies the cost of a correct answer by a similar factor in both groups (for Qwen3-14B, \GrowFourteenEn{} in English and \GrowFourteenAfr{} in the African languages), and a common factor leaves a ratio alone but enlarges a difference that was already there. The measurement shows how large that enlargement is in practice.
+
+The widening is not driven by a single language: leaving out each of the nine languages in turn gives factors between \WLooFourteenMin{} and \WLooFourteenMax{} for Qwen3-14B. It does not depend on our scoring or token conventions either. With the labels saved during the runs it is \WLenFourteen{} (\WLenFourteenLo--\WLenFourteenHi), and counting only question tokens instead of the full prompt it is \WQFourteen{} (Appendix~\ref{app:sens}). In the three other switchable checkpoints, the gap widens by \WFour{} (Qwen3-4B, two languages), \WOneSeven{} (Qwen3-1.7B, six) and \WSmol{} (SmolLM3-3B, five). For the two weakest checkpoints the point estimate of the ratio also increases, from \SAfrOneSevenOff{} to \SAfrOneSevenOn{} for Qwen3-1.7B and from \SAfrSmolOff{} to \SAfrSmolOn{} for SmolLM3-3B, but only SmolLM3's increase is clear: the ratio of the two ratios is \SRatioSmol{} (\SRatioSmolLo--\SRatioSmolHi) for SmolLM3 and \SRatioOneSeven{} (\SRatioOneSevenLo--\SRatioOneSevenHi) for Qwen3-1.7B. For SmolLM3, thinking buys no accuracy in these languages and raises the relative cost as well as the absolute one.
+
+By contrast, thinking leaves the high-resource languages close to parity (Qwen3-14B: \SHighFourteenOff{} off, \SHighFourteenOn{} on) and roughly halves the ratio for Bengali, Telugu and Thai (\SMidFourteenOff{} to \SMidFourteenOn), where the extra tokens buy enough accuracy to pay for themselves. Larger checkpoints are cheaper per correct answer in African languages, but the disparity does not disappear. On Amharic and Swahili, the two African languages that all four Qwen3 sizes completed in both presets, the thinking-on ratio falls from \SCommonOneSevenOn{} at 1.7B to \SCommonFourOn{}, \SCommonEightOn{} and \SCommonFourteenOn{} at 4B, 8B and 14B; the checkpoints differ in more than size, including quantisation of the largest. The thinking-only R1-Distill-Qwen-7B reaches a ratio of \SAfrRoneOn{} across all \NAfrRone{} African languages.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_lang}
+\caption{The disparity by language (Qwen3-14B-AWQ, 100 parallel questions per language, every language completed in both presets). \emph{Left:} accuracy with thinking off (hollow) and on (filled). \emph{Right:} tokens per correct answer, log scale. Estimates for languages with few correct answers are imprecise; Igbo's rests on four correct answers out of 100 with thinking on.}
+\label{fig:lang}
+\end{figure}
+
+The pooled figures hide wide variation between languages (Figure~\ref{fig:lang}). With thinking on, a correct answer costs \SLangSw{} times the English amount in Swahili and \SLangAmh{} times in Amharic, but \SLangHau{} in Hausa and \SLangIbo{} in Igbo, where the estimate rests on \CorLangIbo{} correct answers and is correspondingly imprecise. Every African language we can measure stays well above parity.
+
+\subsection{Accuracy Gains Vary with Baseline Performance}
+\label{sec:res-returns}
+
+Thinking does buy accuracy in African languages, but little. Pooled over the nine languages, Qwen3-14B gains \GainFourteenAfr{} percentage points (from \AccOffFourteenAfr\% to \AccOnFourteenAfr\%; item-clustered 95\% interval \GainFourteenAfrLo{} to \GainFourteenAfrHi) and Qwen3-8B \GainEightAfr{} (\GainEightAfrLo{} to \GainEightAfrHi). Most of this comes from Swahili, which rises from \SwFourteenOff\% to \SwFourteenOn\% at 14B. On the seven languages other than Swahili and Amharic, the gain is \GainFourteenCore{} points (\GainFourteenCoreLo{} to \GainFourteenCoreHi) for Qwen3-14B and \GainEightCore{} (\GainEightCoreLo{} to \GainEightCoreHi) for Qwen3-8B. For Qwen3-1.7B and SmolLM3-3B the pooled gain is \GainOneSevenAfr{} and \GainSmolAfr{} points.
+
+Across the \RoiCells{} model--language pairs run in both presets, gains are small where baseline accuracy is very low, largest in the middle, and small again near the ceiling. Plotting gain against a baseline measured on the same items can produce such a shape by regression to the mean, so we bin each pair by its accuracy without thinking on one half of the items and measure its gain on the other half, and then swap the halves (Appendix Figure~\ref{fig:roi}). Pairs below 15\% baseline accuracy gain \RoiFloorAGain{} and \RoiFloorBGain{} points in the two halves; pairs between 35\% and 60\% gain \RoiMidAGain{} and \RoiMidBGain; pairs at or above 85\% gain \RoiTopAGain{} and \RoiTopBGain. The pattern is descriptive, and the middle bins contain few pairs, but it is not an artefact of the shared axis. \RoiFloorAfrShare\% of the pairs at the floor are African languages, and thinking multiplies their tokens per attempt by \RoiFloorMult{} on average, against \RoiTopMult{} near the ceiling.
+
+The longer outputs are not mainly truncated loops. With thinking on, \LenStopFourteenOn\% of Qwen3-14B's responses in the nine African languages stop at the output limit (\LenStopFourteenOff\% with thinking off), and \WrongFourteenOn\% of its incorrect responses end with a parsed but wrong number rather than without an answer. Long outputs are nevertheless common: the 95th percentile is \PmaxFourteenOn{} tokens.
+
+\subsection{Output Length and Accuracy Account for Most of the Disparity}
+\label{sec:res-accounting}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_accounting}
+\caption{What the disparity consists of, with thinking on. \emph{(a)} The pooled log ratio for the nine African languages split exactly (Eq.~\ref{eq:decomp}) into longer prompts, longer outputs and lower accuracy. \emph{(b)} Question length relative to English under the Qwen3 tokenizer against the cost ratio per language for Qwen3-14B-AWQ (correct answers out of 100 in parentheses). Telugu has the largest input premium and one of the smallest cost ratios.}
+\label{fig:accounting}
+\end{figure}
+
+Equation~\ref{eq:decomp} splits the log ratio exactly into the contributions of prompt length, output length and accuracy. For Qwen3-14B with thinking on, the pooled African ratio of \SAfrFourteenOn{} is \DecFourteenOnAcc\% accuracy, \DecFourteenOnOut\% output length and \DecFourteenOnIn\% prompt length (Figure~\ref{fig:accounting}a); Qwen3-8B gives \DecEightOnAcc\%, \DecEightOnOut\% and \DecEightOnIn\%. The prompt is a small part of a reasoning model's bill: the mean African-language prompt has \DecFourteenOnPromptAfr{} tokens against \DecFourteenOnPromptEn{} in English, while the mean output has \DecFourteenOnOutAfr{} against \DecFourteenOnOutEn. With thinking off, outputs are shorter and the prompt's share is larger (\DecFourteenOffIn\%), but accuracy still accounts for \DecFourteenOffAcc\%.
+
+Input length is a poor guide to cost (Figure~\ref{fig:accounting}b). Under the Qwen3 tokenizer, the median African-language question is \FertAfrMed{} times as long as its English original, while Bengali and Telugu questions are \FertBn{} and \FertTe{} times as long. Yet with thinking on, Telugu's cost ratio is \SLangTe{} and Bengali's \SLangBn, against \SLangHau{} for Hausa (input ratio \FertHau) and \SLangIbo{} for Igbo (\FertIbo). This is an accounting result for the observed behaviour: it shows that the input premium alone does not track the cost, not what a different tokenizer would change. What a speaker's correct answers cost is driven by how often the model answers correctly. In the seven African languages other than Swahili and Amharic, \WasteFourteenMin--\WasteFourteenMax\% of the tokens Qwen3-14B generates with thinking on belong to responses that end in a wrong answer, against \WasteFourteenEn\% in English.
+
+\subsection{What Early Traces Recover from the Question}
+\label{sec:res-traces}
+
+Why are the answers wrong? The Qwen3 checkpoints write their thinking mostly in English whatever the input language: at least \EnTraceFourteenMin\% of Qwen3-14B's traces for each African language pass our English-text heuristic (Appendix~\ref{app:trace}). Such traces usually begin by restating the problem. We measure \emph{lexical recall}: the share of the English source question's content words that appear in the first 120 words of an English-language trace. Recall is a lexical diagnostic of what the emitted text recovers from the question, not a measure of understanding. A model may understand a word it does not repeat, and repeat a word it has not understood.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig3_comprehension}
+\caption{Early-trace lexical recall. \emph{(a)} Mean recall of the English source question's content words in the first 120 words of English-language thinking traces, Qwen3-8B (circles) and Qwen3-14B-AWQ (squares), with the recall of NLLB-1.3B translations of the same questions as a lexical reference (bars; the translation model is asked to translate, the reasoning model to solve). \emph{(b)} Accuracy by recall bin for the same two checkpoints, with 95\% intervals resampling question identifiers; $n$ is the number of traces. Of the \RecHighN{} African-language traces in the highest bin, \RecHighSw{} are Swahili. Lines between bins are guides only.}
+\label{fig:traces}
+\end{figure}
+
+With English input, Qwen3-14B's traces recover \RecFourteenEn\% of the question's content words. With the seven African languages other than Swahili and Amharic, they recover \RecFourteenMin--\RecFourteenMax\% (Qwen3-8B: \RecEightMin--\RecEightMax\%), whereas the high- and mid-resource languages approach the English level (Figure~\ref{fig:traces}a). NLLB-1.3B translations of the same questions recover \RecNllbMin--\RecNllbMax\%, which shows that the lexical content can be recovered from these inputs, although the two systems are asked to do different things.
+
+Within a language, recall is associated with correctness. We regress correctness on recall with fixed effects for language and for the original question, so that comparisons are between traces of the same question in different languages and between questions in the same language, with standard errors clustered by question. An increase of 0.5 in recall is associated with \TrFourteen{} percentage points of accuracy for Qwen3-14B (95\% interval \TrFourteenLo{} to \TrFourteenHi; \TrFourteenN{} traces) and \TrEight{} for Qwen3-8B (\TrEightLo{} to \TrEightHi; \TrEightN{} traces); the interval excludes zero for \TrNSig{} of the \TrNFit{} checkpoints, all except Qwen3-1.7B. African-language traces with recall below 0.2 are correct \RecLowAcc\% of the time ($n=\RecLowN$); the \RecHighN{} with recall of 0.8 or more are correct \RecHighAcc\% of the time, but \RecHighSw{} of them are Swahili (Figure~\ref{fig:traces}b). These associations are observational. Traces need not reflect the computation that produced the answer, the heuristic that selects English traces can err, and recall can be high for a restatement that changes the problem. The evidence is consistent with failures that arise when the question is read, as \citet{kang2026gaps} found with gold restatements, and it identifies where cost-reducing interventions might act.
+
+\subsection{A Translate-Test Pilot}
+\label{sec:res-tt}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig4_translate}
+\caption{Translate-test pilot, thinking on. Each row compares the direct input (hollow) with the same questions translated into English by NLLB-200-distilled-1.3B before the solver sees them (filled). \emph{Left:} correct answers. \emph{Right:} solver tokens per correct answer (log scale); translation cost is reported separately in the text. The pilot covers the languages run in both arms: four African languages for Qwen3-1.7B, Swahili for Qwen3-4B, six high-resource languages, and English, which was also translated.}
+\label{fig:tt}
+\end{figure}
+
+If many errors arise when the question is read, translating the question before the model sees it should reduce them. We tested this in a pilot with the two smallest Qwen3 checkpoints, thinking on. Each question was translated into English by NLLB-200-distilled-1.3B \citep{nllb2022}, applied to the whole question, and the solver received the translation with the same instruction. Figure~\ref{fig:tt} shows the results. On Amharic, Ewe, Hausa and Swahili pooled, Qwen3-1.7B's correct answers rose from \TTOneSevenDirectCor{} to \TTOneSevenTTCor{} out of \TTOneSevenAtt{} (\TTOneSevenAfrGain{} points, 95\% interval \TTOneSevenAfrLo{} to \TTOneSevenAfrHi), and solver tokens per correct answer fell from \TTOneSevenDirectC{} to \TTOneSevenTTC. Relative to the direct English input, the ratio fell from \TTOneSevenDirectS{} to \TTOneSevenTTS. On Swahili, Qwen3-4B rose from \TTFourDirectCor{} to \TTFourTTCor{} correct answers out of 100 (\TTFourAfrGain{} points, \TTFourAfrLo{} to \TTFourAfrHi), with solver tokens per correct answer falling from \TTFourDirectC{} to \TTFourTTC. Translation itself was cheap: in the four-language Qwen3-1.7B pilot, translating 100 questions took \TTJTransMin--\TTJTransMax\,kJ of logged GPU energy per language, against \TTJSolverMin--\TTJSolverMax\,kJ for the solver on the same questions.
+
+The same step harmed the languages the model already handled. On the six high-resource languages, accuracy changed by \TTOneSevenHighGain{} points for Qwen3-1.7B (\TTOneSevenHighLo{} to \TTOneSevenHighHi) and by \TTFourHighGain{} for Qwen3-4B (\TTFourHighLo{} to \TTFourHighHi), and passing English input through the translator changed English accuracy by \TTOneSevenEnGain{} and \TTFourEnGain{} points. A deployment would therefore need to translate selectively, and any routing rule would have to be validated on held-out data, with safeguards for the users whose inputs it changes. The pilot used a research-licensed translation model and two small solvers, so it shows the size of the available gain, not a deployable system.
+
+Instructing the model to reason in English, by contrast, changed nothing measurable. With the instruction ``Reason step by step in English'', Qwen3-8B's pooled accuracy on the seven African languages run with it was unchanged to one decimal place (95\% interval for the change \InstrEnEightAfrLo{} to \InstrEnEightAfrHi{} points), consistent with traces that are already in English. The interval does not exclude a small effect in either direction.

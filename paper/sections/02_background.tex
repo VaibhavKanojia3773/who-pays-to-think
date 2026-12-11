@@ -1,0 +1,44 @@
+\section{Related Work and the Cost of Multilingual Inference}
+\label{sec:background}
+
+\paragraph{The cost of a language}
+Commercial language models bill by the token, and tokenizers trained mostly on English split other languages into more tokens, so the same content can cost several times as much to process \citep{ahia2023languages,petrov2023tokenizers}. Recent work documents the premium for African languages across current tokenizers \citep{lundin2026tokentax,somide2026african} and studies how vocabulary design trades equity against efficiency \citep{lee2026equity}. These studies measure the input. \citet{deng2026energy} measure the output as well: serving the same questions in 122 languages, they find total energy varying by two orders of magnitude, with low-resource languages generating much longer responses and answering less accurately. Their design does not separate a reasoning preset from other output, and it reports energy per query rather than per correct answer. \citet{erol2026costofpass} argue that the economically relevant unit is the expected cost of a correct solution, cost per attempt divided by success rate, and we adopt their measure. Table~\ref{tab:related} contrasts the closest studies by what they compare and what they divide by.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The closest prior studies, by the comparison they make and the unit in which they report cost.}
+\label{tab:related}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}@{}}
+\toprule
+Study & Comparison & Cost denominator \\
+\midrule
+\citet{ahia2023languages}; \citet{petrov2023tokenizers} & Tokenizer length of parallel text across many languages & Per token or per input \\
+\addlinespace[2pt]
+\citet{deng2026energy} & Energy and accuracy across 122 languages, several models; no preset toggle & Per query \\
+\addlinespace[2pt]
+\citet{erol2026costofpass} & Models and inference strategies on English tasks & Per correct answer \\
+\addlinespace[2pt]
+\citet{kang2026gaps} & Why reasoning models fail across languages; gold English restatements and selective translation & Accuracy; tokens per query \\
+\addlinespace[2pt]
+\citet{yong2025crosslingual}; \citet{son2025linguistic} & Test-time scaling across languages & Accuracy; compute per query \\
+\addlinespace[2pt]
+\citet{sapenov2026mmpisa} & Reasoning-effort levels of two proprietary models on one exam-style benchmark, 43 languages & Accuracy; token usage and inference cost \\
+\addlinespace[2pt]
+\citet{hakimov2026price} & Reasoning vs.\ non-reasoning models in negotiation games, three languages & Negotiation outcome; relative cost increase \\
+\addlinespace[2pt]
+\citet{hossen2026whopays} & Which inputs are escalated from a small to a larger model, four languages & Escalation rate \\
+\midrule
+This article & Thinking vs.\ non-thinking preset of the same checkpoint on the same items: five switchable checkpoints with varying coverage; main comparison on English and nine matched African languages & Per correct answer, as ratio and absolute gap \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reasoning across languages}
+Reasoning models think predominantly in English whatever the language of the question \citep{yong2025crosslingual,qi2025reason,tam2025language}. Forcing them to reason in the user's language lowers accuracy \citep{qi2025reason,barua2026longcot}, although some non-English reasoning settings use fewer tokens \citep{efficientxlang2025}. Test-time scaling helps English far more than other languages \citep{son2025linguistic}, and the measured multilingual gap depends on the output budget \citep{goyal2026cap}. For Swahili, thinking has been reported to add little accuracy at several times the output length \citep{lundin2026swahili}; after post-training, the non-English penalty lies mostly in attempts that fail \citep{li2026posttraining}. \citet{kang2026gaps} show that many failures disappear when a gold English version of the question is supplied, so that understanding the question, more than reasoning about it, limits performance; \citet{saji2025linguafranca} reach a similar conclusion with a model-based judge. Studies that compare reasoning modes or efforts across languages report accuracy and cost per query, for proprietary models or for a few languages \citep{sapenov2026mmpisa,hakimov2026price}. Our contribution is to estimate the relative and the absolute gap per correct answer when the same checkpoint's preset is changed. Our trace diagnostic (Section~\ref{sec:res-traces}) is a lexical, observational complement to these studies; we do not claim to establish the mechanism.
+
+\paragraph{Remedies}
+Translate-test, machine-translating the input into English before the model sees it, remains a strong baseline for African languages \citep{adelani2025irokobench}. Recent work translates selectively \citep{kang2026gaps}, learns when to call a translator \citep{kang2026luar}, routes among language modes \citep{wu2026nooneall,mitra2026raai}, or trains models to reason in the user's language \citep{lundin2026swahili,mofakhami2026bridges}. Routing between models raises its own question of allocation: \citet{hossen2026whopays} show that a single confidence threshold for escalating inputs from a small to a larger model escalates some languages far more often than others. They measure who receives the extra inference; we measure what a correct answer costs once a preset is fixed for everyone. We do not propose a new remedy. Our pilot measures what one standard remedy does to accuracy and solver cost on the same items, including its harms for languages the model already handles.
+
+\paragraph{Ethics of cost}
+The financial and environmental costs of language technology are an established ethical concern \citep{strubell2019energy,schwartz2020green,bender2021parrots,luccioni2024power}, and reasoning at inference time multiplies energy use \citep{jin2025energy}. Following \citet{blodgett2020language}, we state which harm we study, why it is a harm, and who bears it (Section~\ref{sec:discussion}). Benchmarks translated from English also carry English-centred problem formulations into other languages \citep{bird2020decolonising}; we return to this in Section~\ref{sec:discussion}.

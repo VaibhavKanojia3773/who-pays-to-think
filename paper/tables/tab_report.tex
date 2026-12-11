@@ -1,0 +1,21 @@
+\begin{tabular}{@{}ll r rr r r r r@{}}
+\toprule
+ & & Correct / & \multicolumn{2}{c}{Tokens / request} & Tokens per & Ratio to & Gap to & \\
+\cmidrule(lr){4-5}
+Language & Preset & requests & prompt & output & correct & English & English & Failed \\
+\midrule
+English & off & 95 / 100 & 88 & 238 & 343 & 1 (ref.) & 0 (ref.) & 0 \\
+ & & & & & {\scriptsize [317, 373]} &  &  & \\
+Swahili & off & 43 / 100 & 133 & 361 & 1,150 & 3.4 & +807 & 3 \\
+ & & & & & {\scriptsize [871, 1,575]} & {\scriptsize [2.6, 4.5]} & {\scriptsize [538, 1,223]} & \\
+Hausa & off & 12 / 100 & 129 & 451 & 4,836 & 14.1 & +4,492 & 5 \\
+ & & & & & {\scriptsize [2,951, 9,970]} & {\scriptsize [8.6, 28.9]} & {\scriptsize [2,616, 9,628]} & \\
+\addlinespace
+English & on & 99 / 100 & 84 & 1,632 & 1,733 & 1 (ref.) & 0 (ref.) & 0 \\
+ & & & & & {\scriptsize [1,518, 1,995]} &  &  & \\
+Swahili & on & 71 / 100 & 129 & 2,234 & 3,329 & 1.9 & +1,596 & 1 \\
+ & & & & & {\scriptsize [2,645, 4,231]} & {\scriptsize [1.6, 2.4]} & {\scriptsize [976, 2,429]} & \\
+Hausa & on & 14 / 100 & 125 & 3,241 & 24,043 & 13.9 & +22,309 & 1 \\
+ & & & & & {\scriptsize [14,975, 46,296]} & {\scriptsize [8.7, 26.6]} & {\scriptsize [13,275, 44,528]} & \\
+\bottomrule
+\end{tabular}

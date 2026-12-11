@@ -1,0 +1,13 @@
+\begin{tabular}{@{}l r rr rr rr r@{}}
+\toprule
+ & & \multicolumn{2}{c}{Ratio to English} & \multicolumn{2}{c}{Gap (tokens)} & \multicolumn{2}{c}{Accuracy, African} & Gap widening \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Checkpoint & $n$ & off & on & off & on & off & on & on / off [95\% CI] \\
+\midrule
+Qwen3-14B-AWQ & 9 & 8.7 & 8.4 & 2,655 & 12,775 & 17.8 & 23.7 & \textbf{4.81} [4.05, 5.62] \\
+Qwen3-8B & 9 & 13.2 & 12.0 & 4,394 & 21,575 & 13.8 & 18.6 & \textbf{4.91} [3.98, 5.93] \\
+Qwen3-4B & 2 & 8.3 & 6.6 & 2,775 & 12,192 & 18.5 & 30.5 & \textbf{4.39} [3.09, 6.05] \\
+Qwen3-1.7B & 6 & 28 & 30 & 11,534 & 87,818 & 6.2 & 6.3 & \textbf{7.61} [5.06, 11.33] \\
+SmolLM3-3B & 5 & 30 & 63 & 14,191 & 102,846 & 4.8 & 4.8 & \textbf{7.25} [3.90, 12.42] \\
+\bottomrule
+\end{tabular}

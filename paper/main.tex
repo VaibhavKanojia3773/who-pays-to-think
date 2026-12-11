@@ -1,0 +1,85 @@
+\documentclass[final]{clv2025}
+% Submission: switch [final] to [manuscript] (double spacing) if the editorial office asks for it.
+
+\jvol{vv}
+\jnum{nn}
+\jyear{2027}
+
+\dochead{Short Paper}
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage[final]{microtype}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{placeins}  % \FloatBarrier keeps appendix floats inside their own section
+
+\graphicspath{{figures/}}
+\input{numbers}
+
+\definecolor{linkblue}{HTML}{1F4E79}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdfborder={0 0 0}}
+
+% The class's \appendixsection advances the counter without \refstepcounter, so \label would pick up the
+% last main-text section number; make appendix labels resolve to their letters (and give hyperref unique anchors).
+\renewcommand{\appendixsection}[1]{\refstepcounter{section}%
+  \setcounter{table}{0}\setcounter{figure}{0}\setcounter{equation}{0}%
+  \section*{Appendix \Alph{section}: #1}}
+
+\runningtitle{Who Pays to Think?}
+\runningauthor{Kanojia}
+
+\begin{document}
+
+\title{Who Pays to Think?\\ The Cost of Correct Answers in Multilingual Reasoning}
+
+\author{Vaibhav Kanojia\thanks{Corresponding author.}}
+
+\affilblock{
+    \affil{Delhi Technological University\\\quad \email{vaibhavkanojia3773@gmail.com}}
+}
+
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_framework}
+\input{sections/04_setup}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/12_limitations}
+\input{sections/13_conclusion}
+
+% Order follows the journal template: appendix, acknowledgments, references.
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\theHsection}{appendix.\Alph{section}}
+\renewcommand{\theHtable}{appendix.\thetable}
+\renewcommand{\theHfigure}{appendix.\thefigure}
+\input{sections/A_appendix}
+\FloatBarrier
+
+\begin{acknowledgments}
+The experiments ran on free GPU quota provided by Kaggle. We thank the creators of MGSM and IrokoBench, whose translations made a matched comparison possible.
+
+\paragraph{Use of generative AI}
+Claude (Anthropic), an AI assistant, was used to assist with background research and the literature review, to help plan, write and debug the experiment, analysis and plotting code, and to draft and edit the text. Codex (OpenAI) was used to review drafts. The author chose the research direction, reviewed every reported number, and takes full responsibility for the content.
+
+\paragraph{Data and code availability}
+Upon publication, the author will release the code that produces every number, table and figure in this article, the item-level records behind them (item identifier, language, preset, correctness labels under both scorers, and prompt and output token counts), the model outputs, and the energy measurements. The benchmark questions are not redistributed; they are available from the original MGSM and IrokoBench releases under their own licences.
+\end{acknowledgments}
+
+% Two columns, as in the published journal (the class ships with this switched off).
+\bibliographystyle{compling}
+\renewcommand{\bibsection}{}
+\section*{References}
+\begin{multicols}{2}
+\renewcommand{\UrlFont}{\ttfamily\fontsize{7.5}{9}\selectfont}
+\bibliography{references}
+\end{multicols}
+
+\end{document}

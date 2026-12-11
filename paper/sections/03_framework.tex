@@ -1,0 +1,29 @@
+\section{Measuring Cost per Correct Answer}
+\label{sec:framework}
+
+\paragraph{Cost per correct answer}
+Let $\mathcal{I}$ be a fixed set of items available in parallel translation. For a checkpoint, a preset $c$ (thinking off or on) and a language or pooled group of languages $\ell$, let $t_i$ be the number of tokens processed for item $i$, the rendered prompt plus every generated token including any thinking trace, and let $y_i \in \{0,1\}$ indicate a correct final answer. Following \citet{erol2026costofpass}, the cost per correct answer is
+\begin{equation}
+C_c(\ell) \;=\; \frac{\sum_{i} t_i}{\sum_{i} y_i} \;=\; \frac{\bar t_c(\ell)}{\mathrm{acc}_c(\ell)},
+\label{eq:cop}
+\end{equation}
+the mean tokens per attempt divided by accuracy, where sums run over items and, for a group, over its languages. This is a benchmark measure of the resources spent per delivered correct answer. It is not the experience of a user, who does not know which answers are correct and whose repeated attempts need not be independent, but it is the quantity a provider or an evaluator can compare across languages. Tokens are our primary unit because they do not depend on hardware and because API prices are linear in them.
+
+\paragraph{Two measures of disparity}
+With English as the reference, we report the \emph{ratio} and the \emph{gap}:
+\begin{equation}
+S_c(\ell) = \frac{C_c(\ell)}{C_c(\textsc{en})}, \qquad D_c(\ell) = C_c(\ell) - C_c(\textsc{en}),
+\label{eq:disparity}
+\end{equation}
+and the widening of the gap when the preset changes, $W = D_{\mathrm{on}}/D_{\mathrm{off}}$. The two measures answer different questions. If thinking multiplied every language's cost by the same factor $k$, the ratio would not change at all while the gap would grow $k$-fold. The ratio describes relative standing; the gap describes the additional resources that someone must spend to obtain a correct answer in that language. English serves as the reference because the items are parallel, so the task demand is held approximately fixed, and because English is the language in which models are usually evaluated and their defaults chosen. We do not assume that every language must cost the same to serve; we measure how far from parity a uniform preset leaves them.
+
+\paragraph{Accounting for the disparity}
+Because $C = \bar t/\mathrm{acc}$, the log ratio splits exactly into a length term and an accuracy term:
+\begin{equation}
+\log S(\ell) = \log\frac{\bar t(\ell)}{\bar t(\textsc{en})} + \log\frac{\mathrm{acc}(\textsc{en})}{\mathrm{acc}(\ell)}.
+\label{eq:decomp}
+\end{equation}
+We further divide the length term between the prompt and the output in proportion to their shares of the extra tokens per attempt. This is an accounting allocation of observed quantities, not a counterfactual: it does not predict what a different tokenizer would do to accuracy or to output length. We compute it on pooled groups, matching the pooled headline, and report the signed components.
+
+\paragraph{Inference}
+All comparisons are paired: the same items are used in every language and preset. Intervals for costs and accuracies come from an item bootstrap with 10,000 draws of the 100 item identifiers with replacement, the same draw applied to every language and preset, so that the dependence between translations of the same question is preserved; we report percentile intervals. Accuracy differences are averaged within each item across languages before resampling, so pooled tests are clustered by item. A group with no correct answers has an undefined cost; we do not impute such draws, and none of the cost intervals we report involve them (Appendix~\ref{app:sens}).

@@ -1,0 +1,96 @@
+\appendixsection{Coverage and Per-Language Results}
+\label{app:ledger}
+
+Table~\ref{tab:coverage} shows which checkpoint, language and preset combinations were completed for all 100 items and therefore enter the analysis. Table~\ref{tab:ledger} gives the numerator and denominator of every cost cell for the two checkpoints in the primary comparison. The ledger to be released contains the same cells for every checkpoint and condition, with mean prompt and output tokens, correct answers under both scorers, and the number of responses that reached the output limit.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{Completed cells (100 items each). $\bullet$: both presets; $\circ$: thinking off only; $\triangle$: thinking on only (for R1-Distill and Phi, the only preset). Lower block, $\ast$: cells of the translate-test pilot (transl.\ test) and of the English-instruction control (Eng.\ instr.), both with thinking on. Language codes: swa Swahili, amh Amharic, ewe Ewe, hau Hausa, ibo Igbo, kin Kinyarwanda, lin Lingala, yor Yoruba, zul Zulu, lug Luganda, orm Oromo, sna Shona, sot Sesotho, twi Twi, wol Wolof, xho Xhosa.}
+\label{tab:coverage}
+{\footnotesize\setlength{\tabcolsep}{1.5pt}\input{tables/tab_coverage}}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{Correct answers out of 100 and tokens per correct answer (prompt plus output), strict scoring, for every language completed in both presets by Qwen3-8B and Qwen3-14B-AWQ.}
+\label{tab:ledger}
+\resizebox{\linewidth}{!}{\input{tables/tab_ledger}}
+\end{table}
+
+\FloatBarrier
+\appendixsection{Sensitivity of the Main Result}
+\label{app:sens}
+
+Table~\ref{tab:sens} repeats the widening of the absolute gap under alternative choices. \emph{Run labels} uses the correctness labels saved during the runs instead of the strict scorer; \emph{Question tokens} counts the question and output but not the instruction and chat template; \emph{Leave one out} gives the range over the nine analyses that each omit one African language.
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{Gap widening $D_{\text{on}}/D_{\text{off}}$ for the nine matched African languages under alternative scoring and token conventions, with 95\% item-bootstrap intervals where computed.}
+\label{tab:sens}
+\begin{tabular}{@{}l ccc c@{}}
+\toprule
+Checkpoint & Main & Run labels & Question tokens & Leave one out \\
+\midrule
+Qwen3-14B-AWQ & \WFourteen{} [\WFourteenLo, \WFourteenHi] & \WLenFourteen{} [\WLenFourteenLo, \WLenFourteenHi] & \WQFourteen & \WLooFourteenMin--\WLooFourteenMax \\
+Qwen3-8B & \WEight{} [\WEightLo, \WEightHi] & \WLenEight{} [\WLenEightLo, \WLenEightHi] & \WQEight & \WLooEightMin--\WLooEightMax \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scorer}
+The strict scorer changes \NumLenientOnly{} of \NumRows{} labels from correct to incorrect; \NumLenientAtLength{} of these responses had reached the output limit, so the saved label came from a number in an unfinished response.
+
+\paragraph{A common language set across sizes}
+Amharic and Swahili are the only African languages that all four Qwen3 sizes completed in both presets. On these two, the ratio to English with thinking off and on is \SCommonOneSevenOff{} and \SCommonOneSevenOn{} for Qwen3-1.7B, \SCommonFourOff{} and \SCommonFourOn{} for 4B, \SCommonEightOff{} and \SCommonEightOn{} for 8B, and \SCommonFourteenOff{} and \SCommonFourteenOn{} for 14B, and the gap widens by \WCommonOneSeven, \WCommonFour, \WCommonEight{} and \WCommonFourteen{} respectively.
+
+\paragraph{Outcomes and output limits}
+Among the incorrect responses in the nine African languages, the share that ends with a parsed but wrong number is \WrongFourteenOff\% (off) and \WrongFourteenOn\% (on) for Qwen3-14B, and \WrongEightOff\% and \WrongEightOn\% for Qwen3-8B; the rest hit the output limit or end without a parseable answer. The share of responses reaching the output limit is \LenStopFourteenOff\% and \LenStopFourteenOn\% for 14B and \LenStopEightOff\% and \LenStopEightOn\% for 8B. The 95th percentile of output length with thinking on is \PmaxFourteenOn{} tokens for 14B and \PmaxEightOn{} for 8B, which is the output limit.
+
+\paragraph{Inference}
+For the main cost and accuracy comparisons, percentile intervals use 10,000 bootstrap draws of the 100 shared item identifiers with replacement (seed 20261211), applied jointly to every language and preset so that paired quantities keep their dependence. Every draw contained at least one correct answer in each cell for which we report a cost interval. Individual languages with very few correct answers can have draws with none, as Igbo does for Qwen3-14B with thinking on (4 of 100 correct), and we give their costs as point estimates only. The accuracy bins in Figure~\ref{fig:traces}b use 2,000 draws of the same identifiers, and the trace regressions use standard errors clustered by item.
+
+\paragraph{Accounting decomposition}
+For the pooled comparison, $\log S$ equals the log ratio of tokens per attempt plus the log ratio of English to group accuracy (Eq.~\ref{eq:decomp}). We split the token term into prompt and output parts in proportion to their shares of the extra tokens per attempt. With thinking off, the prompt, output and accuracy shares are \DecFourteenOffIn\%, \DecFourteenOffOut\% and \DecFourteenOffAcc\% for Qwen3-14B and \DecEightOffIn\%, \DecEightOffOut\% and \DecEightOffAcc\% for Qwen3-8B. The shares are an accounting of observed quantities, not the effect of changing any one of them. Per-language shares are in the files to be released.
+
+\FloatBarrier
+\appendixsection{Trace Language and Lexical Recall}
+\label{app:trace}
+
+\paragraph{Trace language}
+The thinking trace is the text before \texttt{</think>}. It counts as English if more than 90\% of the letters in its first 4,000 characters are ASCII and more than 5\% of its whitespace-separated words there are among ten English function words (\emph{the, and, so, let, we, need, first, is, of, to}). Only English traces enter the recall analyses, so that a faithful restatement in another language is not scored as a failure. At least \EnTraceFourteenMin\% (Qwen3-14B) and \EnTraceEightMin\% (Qwen3-8B) of the traces for each African language pass this test.
+
+\paragraph{Lexical recall}
+The content words of a text are its lower-cased alphabetic tokens of three or more letters that are not on a fixed stop list of function words, numerals and problem-solving vocabulary, with a final \emph{s} removed from words longer than four letters. Recall is the share of the English source question's content words that occur among the content words of the first 120 words of the trace. The NLLB reference in Figure~\ref{fig:traces} applies the same function to the translations produced in the pilot (Appendix~\ref{app:tt}).
+
+\paragraph{Association with correctness}
+For each checkpoint we fit a linear probability model of strict correctness on recall with fixed effects for language and question identifier, on English traces of non-English inputs with thinking on, and cluster standard errors by question identifier. Per 0.5 of recall, the association is \TrOneSeven{} points for Qwen3-1.7B ([\TrOneSevenLo, \TrOneSevenHi]; $n=\TrOneSevenN$), \TrSmol{} for SmolLM3-3B ([\TrSmolLo, \TrSmolHi]; $n=\TrSmolN$), \TrFour{} for Qwen3-4B ([\TrFourLo, \TrFourHi]; $n=\TrFourN$), \TrEight{} for Qwen3-8B ([\TrEightLo, \TrEightHi]; $n=\TrEightN$), \TrFourteen{} for Qwen3-14B-AWQ ([\TrFourteenLo, \TrFourteenHi]; $n=\TrFourteenN$), \TrRone{} for R1-Distill-Qwen-7B ([\TrRoneLo, \TrRoneHi]; $n=\TrRoneN$) and \TrPhi{} for Phi-4-mini-reasoning ([\TrPhiLo, \TrPhiHi]; $n=\TrPhiN$).
+
+\FloatBarrier
+\appendixsection{Translate-Test Pilot}
+\label{app:tt}
+
+Questions were translated into English with \texttt{facebook/nllb-200-distilled-1.3B} in half precision, the whole question at once, with beam search (two beams), at most 400 new tokens and batches of 16, using the NLLB source-language code for each language. The English questions were translated as well, from English into English. The solver then received the translation with the same instruction and the thinking preset of Section~\ref{sec:setup}. Translation energy was metered per language in the same way as the solver's. Solver tokens are reported in the solver's tokenizer; translation tokens are not added to them, because the two models use different tokenizers. The pilot's direct arm is the ordinary thinking-on run of the same checkpoint on the same items; the two arms ran in different batches.
+
+\FloatBarrier
+\appendixsection{Held-Out Check on Returns}
+\label{app:roi}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_roi_split}
+\caption{Accuracy gain from thinking against baseline accuracy without thinking for all \RoiCells{} checkpoint--language pairs run in both presets. Pairs are binned by baseline accuracy on odd-numbered items and their gain is measured on even-numbered items, and vice versa; the two splits are shown separately, with the number of pairs per bin.}
+\label{fig:roi}
+\end{figure}
+
+\FloatBarrier
+\appendixsection{Energy and Tariff}
+\label{app:energy}
+
+\paragraph{Energy}
+GPU board power was sampled through NVML every 100\,ms, summed over the GPUs serving the model and integrated over each language's batch of 100 items, excluding model loading. The English and Hausa figures in Section~\ref{sec:discussion} come from the batches that produced the analysed items for those languages (two runs, each on two T4 GPUs with tensor parallelism), divided by the number of correct answers. The batches differ in composition and in the other languages that ran alongside them, and the measurements omit the host machine, cooling and idle time between batches, so we treat them as an illustration of scale.
+
+\paragraph{Tariff}
+Dollar figures multiply the summed prompt tokens by \$0.12 and the summed output tokens by \$0.24 per million and divide by the number of correct answers, for Qwen3-14B-AWQ with thinking on. The rates are a list price for Qwen3-14B used for illustration only; real prices vary by provider and over time, and providers may count hidden reasoning tokens differently.
